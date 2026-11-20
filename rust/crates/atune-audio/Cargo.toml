@@ -1,0 +1,14 @@
+[package]
+name = "atune-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Audio normalization factor + crossfade logic (M7); bit-perfect USB is M9"
+[lints]
+workspace = true
+[dependencies]
+atune-core.workspace = true
+serde.workspace = true
+# No ebur128: the app never measures loudness (M7 correction, 2026-11-19) —
+# loudnessDb comes from the Innertube player response (see atune-innertube
+# player.rs) and is applied as a volume factor in atune-audio.

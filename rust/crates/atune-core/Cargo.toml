@@ -1,0 +1,12 @@
+[package]
+name = "atune-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Domain types, errors and config shared by all atune crates (M1)"
+[lints]
+workspace = true
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+flate2.workspace = true

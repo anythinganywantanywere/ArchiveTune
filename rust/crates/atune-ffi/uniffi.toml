@@ -1,0 +1,9 @@
+# UniFFI bindings config for the atune-ffi component.
+# Package name is the rebrand name decided in M10 (ADR 0001):
+# `anythinganywantanywere` — the owner's GitHub handle.
+# The Rust crates keep the internal working prefix `atune`; only the
+# generated Kotlin bindings and the app-facing identity carry the
+# rebrand name. Regenerate with:
+#   cargo run -p uniffi-gen -- target/debug/libatune_ffi.so crates/atune-ffi/bindings/kotlin
+[bindings.kotlin]
+package_name = "anythinganywantanywere"

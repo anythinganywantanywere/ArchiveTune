@@ -1,0 +1,18 @@
+[package]
+name = "uniffi-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Generate UniFFI Kotlin bindings for atune-ffi from the built cdylib (M1b)"
+
+[[bin]]
+name = "uniffi-gen"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+camino.workspace = true
+uniffi_bindgen.workspace = true

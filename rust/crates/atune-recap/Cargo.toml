@@ -1,0 +1,16 @@
+[package]
+name = "atune-recap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Year-in-music recap: Room queries, aggregation, text (port of recap/, minus share-image generation)"
+
+[lints]
+workspace = true
+
+[dependencies]
+atune-core.workspace = true
+atune-store.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+serde.workspace = true

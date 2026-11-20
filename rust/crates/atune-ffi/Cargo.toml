@@ -1,0 +1,13 @@
+[package]
+name = "atune-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Single UniFFI surface from Rust core to the Kotlin shell (M1b)"
+[lib]
+crate-type = ["cdylib", "rlib"]
+[lints]
+workspace = true
+[dependencies]
+atune-core.workspace = true
+uniffi.workspace = true

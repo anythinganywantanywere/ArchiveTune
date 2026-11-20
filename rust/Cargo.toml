@@ -1,0 +1,93 @@
+# ArchiveTune (fork anythinganywantanywere/ArchiveTune, HEAD 41a1f45d)
+# -> Rust, hybrid strangler-fig (AGENT.md §2-§3). Kotlin shell tetap:
+# Compose UI, MediaSession, Media3 sink, Auto, ShazamKit, permissions.
+# Rust core di sini, satu crate per milestone (M1-M8). Q1 = A (proyek
+# pribadi, tanpa kontribusi upstream, nama/ikon sendiri). GPLv3.
+[workspace]
+resolver = "2"
+members = [
+    "crates/atune-core",
+    "crates/atune-innertube",
+    "crates/atune-lyrics",
+    "crates/atune-scrobble",
+    "crates/atune-store",
+    "crates/atune-sync",
+    "crates/atune-modules",
+    "crates/atune-audio",
+    "crates/atune-queue",
+    "crates/atune-recap",
+    "crates/atune-together",
+    "crates/atune-ffi",
+    "tools/parity-runner",
+    "tools/uniffi-gen",
+]
+default-members = ["crates/atune-core", "crates/atune-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+authors = ["ArchiveTune Rust port (personal project, Q1=A)"]
+# Copyright notice asli dipertahankan: Rukamori & kontributor ArchiveTune,
+# plus kredit Metrolist, SimpMusic, BetterLyrics, dll. (AGENT.md §0.2)
+
+[workspace.dependencies]
+atune-core = { path = "crates/atune-core" }
+atune-innertube = { path = "crates/atune-innertube" }
+atune-lyrics = { path = "crates/atune-lyrics" }
+atune-scrobble = { path = "crates/atune-scrobble" }
+atune-store = { path = "crates/atune-store" }
+atune-sync = { path = "crates/atune-sync" }
+atune-modules = { path = "crates/atune-modules" }
+atune-audio = { path = "crates/atune-audio" }
+atune-queue = { path = "crates/atune-queue" }
+atune-recap = { path = "crates/atune-recap" }
+atune-together = { path = "crates/atune-together" }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+tungstenite = "0.30"
+futures-util = "0.3.34"
+http = "1.4"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+thiserror = "2.0.18"
+tokio = { version = "1.52.3", features = ["rt-multi-thread", "macros", "time"] }
+reqwest = { version = "0.13.3", default-features = false, features = ["rustls", "json", "form", "blocking", "cookies"] }
+url = "2.5.8"
+regex = "1.12.3"
+base64 = "0.22.1"
+flate2 = "1.1.10"
+sha2 = "0.10.9"
+sha1 = "0.10.6"
+hmac = "0.12.1"
+aes-gcm = "0.10.3"
+getrandom = "0.3"
+uuid = { version = "1.18", features = ["v4"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rquickjs = "0.14"
+quick-xml = "0.41.0"
+anyhow = "1.0.103"
+log = "0.4.29"
+rusqlite = { version = "0.32", features = ["bundled"] }
+uniffi = { version = "0.32", features = ["build"] }
+uniffi_bindgen = "0.32"
+camino = "1.2"
+# ebur128 = "0.3"  # M7 atune-audio (tidak jadi dipakai: koreksi M7)
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1
+
+[profile.dev]
+panic = "unwind"

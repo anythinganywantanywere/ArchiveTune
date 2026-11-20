@@ -1,0 +1,26 @@
+[package]
+name = "atune-modules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sandboxed .arch module runtime (M6). Spec: MODULES.md"
+[lints]
+workspace = true
+[dependencies]
+sha2.workspace = true
+sha1.workspace = true
+hmac.workspace = true
+aes-gcm.workspace = true
+getrandom.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+image.workspace = true
+regex.workspace = true
+atune-core.workspace = true
+atune-scrobble.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+url.workspace = true
+base64.workspace = true
+rquickjs.workspace = true

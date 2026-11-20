@@ -1,0 +1,16 @@
+[package]
+name = "atune-innertube"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "YouTube Music / Innertube client (M2). Port of core/ (102 files)"
+[lints]
+workspace = true
+[dependencies]
+atune-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+url.workspace = true
+regex.workspace = true

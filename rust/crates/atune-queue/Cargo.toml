@@ -1,0 +1,11 @@
+[package]
+name = "atune-queue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Playback queue state machine, no audio I/O (M8)"
+[lints]
+workspace = true
+[dependencies]
+atune-core.workspace = true
+serde.workspace = true
